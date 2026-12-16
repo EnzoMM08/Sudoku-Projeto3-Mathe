@@ -1,4 +1,8 @@
 # Sudoku-Projeto3-Mathe
-Projeto 3 de Matemática Discreta\n
-Professor: Ali\n
+Projeto 3 de Matemática Discreta
+
+
+Professor: Ali
+
+
 Alunos: Enzo Merlo Makihara, João Vitor Ferreira Teixeira
