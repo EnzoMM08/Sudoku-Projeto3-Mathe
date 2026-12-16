@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10141e">
+
+    <title>Sudoku | Coloração de Grafos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-decoration"></div>
+
+    <main class="app-container">
+
+        <!-- CABEÇALHO -->
+
+        <header class="header">
+
+            <div class="logo">
+                <div class="logo-icon">S</div>
+
+                <div>
+                    <h1>SUDOKU</h1>
+                    <p>COLORAÇÃO DE GRAFOS</p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span>Sistema pronto</span>
+            </div>
+
+        </header>
+
+
+        <!-- INTRODUÇÃO -->
+
+        <section class="intro">
+
+            <span class="section-tag">
+                PROJETO DE MATEMÁTICA COMPUTACIONAL
+            </span>
+
+            <h2>
+                Resolva através da
+                <span>coloração de grafos.</span>
+            </h2>
+
+            <p>
+                Gere tabuleiros de Sudoku e resolva-os manualmente
+                ou observe como um algoritmo de coloração de grafos
+                encontra uma solução válida.
+            </p>
+
+        </section>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <section class="workspace">
+
+            <!-- TABULEIRO -->
+
+            <div class="board-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Tabuleiro</h3>
+
+                        <p id="board-description">
+                            Gere um novo Sudoku para começar.
+                        </p>
+                    </div>
+
+                    <span class="board-size">9 × 9</span>
+
+                </div>
+
+
+                <!-- INFORMAÇÕES DA PARTIDA -->
+
+                <div class="game-status">
+
+                    <div class="game-stat">
+                        <span class="game-stat-label">TEMPO</span>
+                        <strong id="timer-display">00:00</strong>
+                    </div>
+
+                    <div class="game-stat">
+                        <span class="game-stat-label">VIDAS</span>
+                        <strong id="lives-display">♥ ♥ ♥</strong>
+                    </div>
+
+                    <div class="game-stat">
+                        <span class="game-stat-label">RECORDE</span>
+                        <strong id="record-display">--:--</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="board-wrapper">
+
+                    <div id="sudoku-board"
+                         class="sudoku-board">
+
+                        <div class="empty-board-message">
+                            <span>9 × 9</span>
+                            <p>Seu Sudoku aparecerá aqui.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEGENDA -->
+
+                <div class="legend">
+
+                    <div class="legend-item">
+                        <span class="legend-color clue-color"></span>
+                        <span>Pistas iniciais</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color solved-color"></span>
+                        <span>Números encontrados</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color player-color"></span>
+                        <span>Preenchimento manual</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color conflict-color"></span>
+                        <span>Conflitos</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color empty-color"></span>
+                        <span>Células vazias</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAINEL DE CONTROLES -->
+
+            <aside class="controls-panel">
+
+                <!-- MODO DE JOGO -->
+
+                <div class="control-section">
+
+                    <span class="section-tag">
+                        MODO DE JOGO
+                    </span>
+
+                    <h3>Como deseja resolver?</h3>
+
+                    <div class="mode-selector">
+
+                        <button id="automatic-mode-button"
+                                class="button button-secondary mode-button active"
+                                data-mode="automatic"
+                                type="button">
+
+                            Automático
+
+                        </button>
+
+                        <button id="manual-mode-button"
+                                class="button button-secondary mode-button"
+                                data-mode="manual"
+                                type="button">
+
+                            Manual
+
+                        </button>
+
+                    </div>
+
+                    <p id="mode-description">
+                        O algoritmo de coloração de grafos encontrará
+                        uma solução para o tabuleiro.
+                    </p>
+
+                </div>
+
+
+                <!-- CONFIGURAÇÃO -->
+
+                <div class="control-section">
+
+                    <span class="section-tag">
+                        CONFIGURAÇÃO
+                    </span>
+
+                    <h3>Novo tabuleiro</h3>
+
+                    <p>
+                        Escolha quantas pistas deverão aparecer inicialmente.
+                    </p>
+
+
+                    <div class="clue-control">
+
+                        <label for="clue-range">
+                            Quantidade de pistas
+                        </label>
+
+                        <div class="clue-value">
+
+                            <strong id="clue-value">30</strong>
+                            <span>/ 81</span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="clue-range"
+                            min="17"
+                            max="81"
+                            value="30"
+                        >
+
+                        <div class="range-labels">
+                            <span>17 pistas</span>
+                            <span>81 pistas</span>
+                        </div>
+
+                    </div>
+
+
+                    <button id="generate-button"
+                            class="button button-primary"
+                            type="button">
+
+                        <span class="button-icon">✦</span>
+                        Gerar Sudoku
+
+                    </button>
+
+
+                    <button id="solve-button"
+                            class="button button-secondary"
+                            type="button"
+                            disabled>
+
+                        <span class="button-icon">⌘</span>
+                        Resolver Sudoku
+
+                    </button>
+
+
+                    <!-- CONTROLES MANUAIS -->
+
+                    <div id="manual-controls" hidden>
+
+                        <div class="manual-instructions">
+
+                            <h4>Preenchimento manual</h4>
+
+                            <p>
+                                Selecione uma célula vazia e digite
+                                um número de 1 a 9. Use Backspace
+                                ou Delete para apagar.
+                            </p>
+
+                            <p>
+                                Você tem três vidas. Cada número
+                                incorreto custa uma vida.
+                            </p>
+
+                        </div>
+
+
+                        <button id="check-button"
+                                class="button button-primary"
+                                type="button"
+                                disabled>
+
+                            Verificar Sudoku
+
+                        </button>
+
+
+                        <button id="clear-button"
+                                class="button button-secondary"
+                                type="button"
+                                disabled>
+
+                            Limpar preenchimentos
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESTATÍSTICAS -->
+
+                <div class="statistics-section">
+
+                    <span class="section-tag">
+                        DESEMPENHO
+                    </span>
+
+                    <h3>Estatísticas</h3>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">▦</div>
+
+                        <div>
+                            <span>Pistas iniciais</span>
+                            <strong id="stat-clues">--</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">↻</div>
+
+                        <div>
+                            <span>Tentativas</span>
+                            <strong id="stat-attempts">--</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">◷</div>
+
+                        <div>
+                            <span>Tempo de execução</span>
+                            <strong id="stat-time">--</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+
+                        <div>
+                            <span>Validade</span>
+                            <strong id="stat-valid">--</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGENS -->
+
+                <div id="message"
+                     class="message"
+                     role="status"
+                     aria-live="polite">
+
+                    Aguardando geração do tabuleiro.
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="footer">
+
+            <p>
+                Sudoku &nbsp;·&nbsp;
+                Modelagem Matemática por Coloração de Grafos
+            </p>
+
+            <p>
+                Desenvolvido em Python
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- TELA DE RESULTADO -->
+
+    <div id="game-overlay"
+         class="game-overlay"
+         hidden>
+
+        <div class="result-card">
+
+            <div id="result-icon" class="result-icon">
+                ★
+            </div>
+
+            <span id="result-tag" class="section-tag">
+                PARTIDA CONCLUÍDA
+            </span>
+
+            <h2 id="result-title">
+                Vitória!
+            </h2>
+
+            <p id="result-description">
+                Você completou o Sudoku.
+            </p>
+
+            <div id="result-time-container"
+                 class="result-time-container">
+
+                <span>SEU TEMPO</span>
+                <strong id="result-time">00:00</strong>
+
+            </div>
+
+            <p id="result-record"
+               class="result-record"></p>
+
+            <button id="restart-button"
+                    class="button button-primary"
+                    type="button">
+
+                Jogar novamente
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
