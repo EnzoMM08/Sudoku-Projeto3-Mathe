@@ -8,7 +8,7 @@ Professor: Ali
 Alunos: Enzo Merlo Makihara, João Vitor Ferreira Teixeira
 
 
-**Como Executar o Jogo**
+__Como Executar o Jogo__
 
 Siga o passo a passo abaixo para rodar o projeto na sua máquina:
 
